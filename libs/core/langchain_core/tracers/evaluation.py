@@ -198,6 +198,9 @@ class EvaluatorCallbackHandler(BaseTracer):
                 correction=res.correction,
                 source_info=source_info_,
                 source_run_id=res.source_run_id or source_run_id,
+                feedback_config=cast(
+                    "langsmith.schemas.FeedbackConfig | None", res.feedback_config
+                ),
                 feedback_source_type=langsmith.schemas.FeedbackSourceType.MODEL,
             )
         return results
